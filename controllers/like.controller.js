@@ -18,7 +18,7 @@ exports.toggleLike = async (req, res) => {
       post: postId
     });
 
-    // 👉 UNLIKE
+    //  UNLIKE
     if (existingLike) {
       await Like.deleteOne({ _id: existingLike._id });
 
@@ -31,7 +31,7 @@ exports.toggleLike = async (req, res) => {
       });
     }
 
-    // 👉 LIKE
+    // LIKE
     await Like.create({
       user: userId,
       post: postId

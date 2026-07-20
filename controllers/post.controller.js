@@ -106,7 +106,7 @@ exports.getAllPostsFast = async (req, res) => {
       likedPosts.map(like => like.post.toString())
     );
 
-    // 👉 Step 4: Attach isLiked
+    // Step 4: Attach isLiked
     const finalPosts = posts.map(post => ({
       ...post.toObject(),
       isLiked: likedPostIds.has(post._id.toString())

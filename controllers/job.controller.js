@@ -1,6 +1,8 @@
+
+
+
 const Job = require('../models/job.model');
 
-// ১. জব ক্রিয়েট করা
 exports.createJob = async (req, res) => {
   try {
     const { title, description, image, companyName, salary, category } = req.body;
@@ -20,7 +22,7 @@ exports.createJob = async (req, res) => {
   }
 };
 
-// ২. সব জব দেখা (Time Filter, Category & Pagination সহ)
+
 exports.getAllJobs = async (req, res) => {
   try {
     const limit = parseInt(req.query.limit) || 10;
@@ -30,13 +32,13 @@ exports.getAllJobs = async (req, res) => {
 
     let query = {};
     
-    // পেজিনেশন লজিক
+
     if (lastId) query._id = { $lt: lastId };
     
-    // ক্যাটাগরি ফিল্টার
+
     if (category && category !== 'All') query.category = category;
 
-    // টাইম ফিল্টার লজিক
+
     if (timeFilter) {
       const date = new Date();
       if (timeFilter === '3days') date.setDate(date.getDate() - 3);
@@ -61,7 +63,7 @@ exports.getAllJobs = async (req, res) => {
   }
 };
 
-// ৩. জবে অ্যাপ্লাই করা
+
 exports.applyForJob = async (req, res) => {
   try {
     const { jobId } = req.params;
@@ -83,12 +85,12 @@ exports.applyForJob = async (req, res) => {
   }
 };
 
-// ৪. অ্যাপ্লিকেন্ট লিস্ট দেখা (Pagination সহ)
+
 exports.getJobApplicants = async (req, res) => {
   try {
     const { jobId } = req.params;
     const limit = parseInt(req.query.limit) || 10;
-    const skip = parseInt(req.query.skip) || 0; // এখানে skip ব্যবহার করা সহজ Array এর জন্য
+    const skip = parseInt(req.query.skip) || 0; 
 
     const job = await Job.findById(jobId).populate({
       path: 'applicants',
@@ -98,7 +100,7 @@ exports.getJobApplicants = async (req, res) => {
 
     if (!job) return res.status(404).json({ message: "Job not found" });
 
-    // মোট কতজন অ্যাপ্লাই করেছে
+
     const totalApplicants = await Job.findById(jobId);
 
     res.status(200).json({
@@ -113,7 +115,7 @@ exports.getJobApplicants = async (req, res) => {
 
 
 
-// নির্দিষ্ট ইউজারের পোস্ট করা জবগুলো দেখার জন্য
+
 exports.getUserJobs = async (req, res) => {
   try {
     const { userId } = req.params;
@@ -143,13 +145,13 @@ exports.getUserJobs = async (req, res) => {
 
 
 
-// ৫. জব আপডেট করা
+
 exports.updateJob = async (req, res) => {
   try {
     const job = await Job.findById(req.params.jobId);
     if (!job) return res.status(404).json({ message: "Job not found" });
 
-    // সিকিউরিটি চেক: যে পোস্ট করেছে, সে-ই কি রিকোয়েস্ট পাঠাচ্ছে?
+
     if (job.postedBy.toString() !== req.user.id) {
       return res.status(403).json({ message: "Unauthorized action" });
     }
@@ -161,8 +163,10 @@ exports.updateJob = async (req, res) => {
   }
 };
 
-// ৬. জব ডিলিট করা
+
+
 exports.deleteJob = async (req, res) => {
+  
   try {
     const job = await Job.findById(req.params.jobId);
     if (!job) return res.status(404).json({ message: "Job not found" });
@@ -176,4 +180,6 @@ exports.deleteJob = async (req, res) => {
   } catch (error) {
     res.status(500).json({ message: "Error deleting job" });
   }
+
+
 };

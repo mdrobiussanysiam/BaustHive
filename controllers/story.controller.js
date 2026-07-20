@@ -27,7 +27,7 @@ exports.getStories = async (req, res) => {
   try {
     const userId = req.user.id;
 
-    // 🔥 include self + following users
+    // include self + following users
     const followingUsers = await Follow.find({ follower: userId })
       .distinct("following");
 

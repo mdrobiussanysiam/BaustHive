@@ -22,7 +22,8 @@ exports.toggleFollow = async (req, res) => {
       });
     }
 
-    // 🔍 user exists check
+    
+    //user exists check
     const user = await User.findById(targetId);
     if (!user) {
       return res.status(404).json({
@@ -30,13 +31,13 @@ exports.toggleFollow = async (req, res) => {
       });
     }
 
-    // 🔍 already follow করে কিনা check
+
     const existingFollow = await Follow.findOne({
       follower: myId,
       following: targetId
     });
 
-    // 🔁 Case 1: already following → UNFOLLOW
+
     if (existingFollow) {
       await Follow.deleteOne({
         follower: myId,
@@ -49,7 +50,7 @@ exports.toggleFollow = async (req, res) => {
       });
     }
 
-    // 🔁 Case 2: not following → FOLLOW
+
     await Follow.create({
       follower: myId,
       following: targetId
